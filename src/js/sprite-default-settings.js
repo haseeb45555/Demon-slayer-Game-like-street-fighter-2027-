@@ -1,4 +1,7 @@
-const resolucao = localStorage.getItem('resolucao')
+// v4.5: phones always use the 60 Hz profile — the mobile fight loop runs a fixed
+// 60 Hz logic step (see animate() in game.js) whatever the screen refresh rate is,
+// so 90/120 Hz phones no longer run the fight at the wrong speed.
+const resolucao = IS_TOUCH_DEVICE ? '1280x720' : localStorage.getItem('resolucao')
 
 const characterDefaultSettings = {
     tanjiro: {
