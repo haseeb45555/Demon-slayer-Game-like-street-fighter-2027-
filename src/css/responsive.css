@@ -1,0 +1,285 @@
+@media (max-width: 1280px){
+    header h1 {
+        font-size: 3rem;
+    }
+
+    .character-select .character-list{
+        width: 110px;
+        max-width: 110px;
+    }
+
+    .character-select .character-list .character {
+        height: 64px;
+        width: 100%;
+    }
+}
+
+
+
+
+
+
+
+@media (max-width: 850px) {
+    .versus {
+        font-size: 72px;
+    }
+}
+
+
+
+
+
+
+
+
+@media (max-width: 767px){
+
+    body::before {
+        background-image: url('../imagens/Mobile-bg.jpg');
+        background-size: cover;
+        background-repeat: repeat;
+    }
+
+    .versus {
+        font-size: 56px;
+    }
+
+    main{
+        padding: 0 5px;
+        justify-content: start;
+    }
+
+    header h1 {
+        font-size: 1.5rem;
+        margin-bottom: 2rem;
+    }
+
+    .character-select .character-large img {
+        height: 250px;
+    }
+
+    
+
+    .character-select .character-list .character {
+        height: 48px;
+        width: 100%;
+    }
+
+    .button {
+        left: 50px;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+@media (max-width: 500px){
+
+
+    body::before {
+        background-image: url('../imagens/Mobile-bg.jpg');
+        background-size: cover;
+        background-repeat: no-repeat;
+    }
+
+    /* v4.2: no horizontal overflow at phone widths (~390px) */
+    body, main {
+        overflow-x: hidden;
+    }
+    .match-setup {
+        gap: 10px;
+        padding: 8px;
+    }
+    .setup-btn {
+        font-size: 13px;
+        padding: 6px 10px;
+    }
+
+    header h1{
+        font-size: 1.2rem;
+        margin-bottom: 2rem;
+    }
+
+    .button {
+        left: 0px;
+        height: 30px;
+        width: 80px;
+        font-size: 20px;
+    }
+
+    .start-button {
+        width: 220px;
+        height: 46px;
+        font-size: 20px;
+        bottom: 4px;
+    }
+
+    .select-hud {
+        gap: 8px;
+    }
+
+    .select-portrait {
+        width: 40px;
+        height: 40px;
+    }
+
+    .select-hud-name {
+        font-size: 0.9rem;
+    }
+
+    .select-timer {
+        font-size: 32px;
+    }
+
+    .character-select .character-large img{
+        height: 200px;
+    }
+
+    .character-select .character-large.character-player-1 {
+        width: 42%;
+        height: auto;
+        transform: none;
+        animation: fadeinMove 1s;
+    }
+
+    .character-list {
+        top: 46%;
+    }
+
+    .versus {
+        font-size: 44px;
+        top: 36%;
+    }
+
+    .character-select .character-large.character-player-2 {
+        width: 42%;
+        height: auto;
+        transform: none;
+        animation: fadeinMove2 1s;
+    }
+
+
+    .character-select .character-large .name h2{
+        font-size: 1.2rem;
+        margin-top: 6px;
+    }
+
+    .fighter-info {
+        display: none;
+    }
+}
+
+@media (max-height: 555px){
+    .character-select .character-list .character {
+        height: 52px;
+        width: 100%;
+    }
+
+    .character-list {
+        height: min(52vh, 420px);
+    }
+
+}
+
+@media (max-height: 660px){
+    .character-select .character-list .character {
+        height: 52px;
+        width: 100%;
+    }
+
+    .character-list {
+        height: min(52vh, 420px);
+    }
+
+}
+
+
+/* ============================ v4.5: phone landscape character select ============================
+   Short touch screens (a phone held sideways, ~360-430px tall) got the desktop layout:
+   a 3rem title, 70vh fighters and the whole page scrolling to 700+px. This block fits the
+   screen in ONE view: slim header + HUD, fighters filling the middle, small scrolling
+   roster columns, a one-row match setup bar and a compact START BATTLE button.
+   PC is untouched (pointer: coarse never matches a mouse browser). */
+@media (pointer: coarse) {
+    /* a blurred full-screen video is very heavy for phone GPUs: darken it only */
+    #select-bg-video { filter: brightness(0.5); transform: none; }
+}
+@media (pointer: coarse) and (orientation: landscape) and (max-height: 520px) {
+    body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
+    body::before { position: fixed; }
+    main {
+        height: 100vh;
+        height: 100dvh;
+        min-height: 0;
+        padding: 0 6px;
+        justify-content: flex-start;
+        overflow: hidden;
+    }
+    header { padding-top: 3px; gap: 8px; align-items: center; }
+    header h1 { font-size: 1.15rem; letter-spacing: 2px; margin-bottom: 0; filter: drop-shadow(2px 2px 0 rgba(0, 0, 0, 0.9)); }
+    .select-subtitle { display: none; }
+    .back-button { top: 3px; left: max(8px, env(safe-area-inset-left)); padding: 2px 9px 2px 6px; gap: 5px; border-width: 1px; border-radius: 6px; }
+    .back-button img { height: 13px; }
+    .back-button .back-label { font-size: 11px; letter-spacing: 1px; }
+
+    .select-hud { margin: 3px auto 0; gap: 8px; width: 94%; }
+    .select-hud-side { gap: 6px; }
+    .select-portrait { width: 30px; height: 30px; border-width: 1px; }
+    .side-tag { font-size: 10px; padding: 1px 6px; letter-spacing: 1px; }
+    .select-hud-row { gap: 6px; }
+    .select-hud-name { font-size: 11px; }
+    .select-hp-label { font-size: 9px; letter-spacing: 0; }
+    .select-hp-bar { height: 8px; }
+    .select-timer { font-size: 24px; }
+
+    .character-select { flex: 1 1 auto; min-height: 0; width: 100%; }
+    .character-select .character-large { width: 30%; height: 100%; justify-content: center; }
+    .character-select .character-large img {
+        height: calc(100dvh - 142px);
+        max-height: 230px;
+        top: auto;
+        left: auto;
+        transform: none;
+    }
+    .character-select .character-large .name h2 { font-size: 0.95rem; margin-top: 2px; }
+    .fighter-info { display: none; }
+    .versus { font-size: 34px; top: 38%; }
+    .character-select .character-list {
+        width: 84px;
+        max-width: 84px;
+        height: calc(100dvh - 118px);
+        max-height: 100%;
+        gap: 5px;
+        padding: 5px;
+        border-radius: 8px;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior: contain;
+    }
+    .character-select .character-list.player-1 { left: max(6px, env(safe-area-inset-left)); }
+    .character-select .character-list.player-2 { right: max(6px, env(safe-area-inset-right)); }
+    .character-select .character-list .character { height: 44px; border-width: 1px; border-radius: 6px; }
+    .character-select .character-list .character::after { font-size: 8px; padding: 1px 2px; }
+    .character-select .character-list::-webkit-scrollbar { width: 4px; }
+    .character-select .character-list .character:hover { transform: none; }
+
+    .start-button { width: 190px; height: 36px; font-size: 18px; letter-spacing: 2px; bottom: 2px; border-width: 2px; outline-width: 1px; }
+    .match-setup {
+        flex-wrap: wrap;
+        gap: 2px 14px;
+        width: 96%;
+        margin: 0 auto 4px;
+        padding: 3px 8px;
+    }
+    .setup-group { gap: 4px; }
+    .setup-label { font-size: 10px; letter-spacing: 1px; }
+    .setup-btn { font-size: 10px; letter-spacing: 1px; padding: 2px 7px; border-width: 1px; }
+    .setup-btn:hover { transform: none; }
+}
