@@ -284,6 +284,7 @@ const AudioEngine = (function () {
             ensureAudioElements()
         },
         applyVolumes: applyVolumes,
+        isMenuMusicPlaying: function () { return !!(gurengeEl && !gurengeEl.paused && !gurengeEl.ended) },
         startMenuMusic: function () {
             menuMusicWanted = true
             fightMusicWanted = false
@@ -394,4 +395,34 @@ const AudioEngine = (function () {
             })
         })
     }
+})()
+
+// v4.6: menu music starts BY ITSELF on every menu page (no click needed).
+// 1) it tries immediately and again at DOMContentLoaded / load / +0.6s / +1.8s — this works
+//    whenever the browser allows autoplay (e.g. after you came from a click on the previous page);
+// 2) browsers (Chrome/Safari/Firefox) hard-block sound until the person touches the page once,
+//    so if it is blocked it starts on the VERY FIRST touch / tap / key / scroll / mouse press
+//    anywhere on the page — not only on a button — and then stops listening.
+// The fight page (game.html) starts its own fight music, so it is skipped here.
+;(function () {
+    if (/game\.html/.test(window.location.pathname)) return
+    var EV = ['pointerdown', 'pointerup', 'mousedown', 'touchstart', 'touchend', 'click', 'keydown', 'wheel']
+    function playing() { return AudioEngine.isMenuMusicPlaying() }
+    function kick() {
+        if (playing()) return
+        try { AudioEngine.unlock(); AudioEngine.startMenuMusic() } catch (e) {}
+    }
+    function onGesture() {
+        kick()
+        setTimeout(function () {
+            if (!playing()) return
+            EV.forEach(function (n) { document.removeEventListener(n, onGesture, true) })
+        }, 400)
+    }
+    EV.forEach(function (n) { document.addEventListener(n, onGesture, { capture: true, passive: true }) })
+    kick()
+    document.addEventListener('DOMContentLoaded', kick)
+    window.addEventListener('load', kick)
+    setTimeout(kick, 600)
+    setTimeout(kick, 1800)
 })()
