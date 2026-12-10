@@ -1,4 +1,11 @@
 // Demon Slayer v3 — shared settings (localStorage 'ds-settings')
+
+// v4.5: real touch phone/tablet detection (used by the fight screen to switch
+// on the mobile render path: fixed 60 Hz logic step, scaled world, light FX).
+// A desktop mouse/keyboard browser is never touch here, so PC stays 100% as before.
+const IS_TOUCH_DEVICE = !!(window.matchMedia && (
+    window.matchMedia('(pointer: coarse)').matches ||
+    (navigator.maxTouchPoints > 0 && !window.matchMedia('(hover: hover)').matches)))
 const DS_SETTINGS_KEY = 'ds-settings'
 
 const dsDefaultSettings = {
