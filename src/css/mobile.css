@@ -1,0 +1,204 @@
+/* v4.2: the game now supports mobile — the old "THIS GAME DOESN'T HAVE
+   MOBILE SUPPORT!" wall is gone (the warning div was removed from
+   index.html). Small-screen main-menu layout: art banner on top, menu
+   below, full-width buttons, footer stacked with creator links. */
+@media only screen and (max-width: 700px) {
+    body {
+        background: linear-gradient(135deg, #0a0508 0%, #1c0a12 35%, #2a0e2e 60%, #12060a 100%);
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
+
+    .mobile {
+        display: none !important;
+    }
+
+    #menu-fx {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 2;
+        pointer-events: none;
+    }
+
+    #menu-bg-video {
+        display: none;
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: 0;
+        background: transparent;
+    }
+    #menu-bg-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        background: linear-gradient(180deg, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0.55) 100%);
+        pointer-events: none;
+    }
+    body.video-on #menu-bg-video,
+    body.video-on #menu-bg-overlay {
+        display: block;
+    }
+
+    .container {
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+        position: relative;
+        z-index: 1;
+    }
+
+    .illustration {
+        flex: none;
+        height: 30vh;
+        min-height: 180px;
+        position: relative;
+        overflow: hidden;
+    }
+    .illustration img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: top;
+    }
+    .illustration::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(10, 5, 8, 0) 40%, rgba(10, 5, 8, 0.95) 100%);
+        pointer-events: none;
+    }
+
+    .menu {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        flex: 1;
+        padding: 12px 16px 20px;
+        background: linear-gradient(180deg, rgba(20, 6, 12, 0.85), rgba(8, 4, 10, 0.95));
+    }
+
+    .menu form {
+        position: static;
+        margin: 0 0 8px;
+        font-size: 16px;
+        text-align: center;
+    }
+    .menu form label {
+        color: #ffd94d;
+        display: block;
+        font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+        font-size: 12px;
+        letter-spacing: 3px;
+        text-shadow: 2px 2px 0 #000;
+    }
+    .menu select {
+        font-size: 16px;
+        background: #160a10;
+        color: #fff;
+        border: 2px solid rgba(255, 217, 77, 0.7);
+        border-radius: 4px;
+        padding: 2px 8px;
+        cursor: pointer;
+    }
+
+    .logo {
+        height: auto;
+        width: min(240px, 60vw);
+        margin-bottom: 0.8em;
+        filter: drop-shadow(0 0 18px rgba(255, 60, 60, 0.55));
+    }
+
+    .menu-tagline {
+        font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+        font-size: 11px;
+        letter-spacing: 3px;
+        color: #ffd94d;
+        text-shadow: 2px 2px 0 #000;
+        text-align: center;
+        margin-bottom: 1.2em;
+    }
+
+    .button-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        width: 100%;
+        max-width: 420px;
+        padding: 0;
+    }
+    .button-list button {
+        width: 100%;
+        font-size: 24px;
+        font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+        letter-spacing: 4px;
+        color: #fff;
+        background: linear-gradient(180deg, #3a2a12 0%, #241a08 50%, #171006 100%);
+        border: 2px solid rgba(255, 217, 77, 0.75);
+        clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
+        padding: 10px 20px;
+        cursor: pointer;
+        text-shadow: 2px 2px 0 #000;
+    }
+    .button-list button:hover,
+    .button-list button:active {
+        background: linear-gradient(180deg, #ffe98a, #ffd94d 50%, #e0a800);
+        color: #1a1200;
+        text-shadow: none;
+    }
+
+    .footer {
+        position: static;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        width: 100%;
+        margin-top: 18px;
+        padding: 0;
+        color: rgba(255, 255, 255, 0.75);
+        font-size: 14px;
+        font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+        font-weight: bold;
+        text-align: center;
+        text-shadow: 1px 1px 0 #000;
+    }
+    .footer .footer-version {
+        font-size: 14px;
+    }
+    .footer .footer-tribute {
+        font-size: 14px;
+        color: #ffd94d;
+    }
+    .footer .creator-links {
+        display: inline-flex;
+        align-items: center;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+        font-size: 14px;
+        color: rgba(255, 255, 255, 0.85);
+    }
+    .footer .creator-links a:not(.pill) {
+        color: #ffd94d;
+        text-decoration: none;
+        border-bottom: 1px solid rgba(255, 217, 77, 0.5);
+    }
+    .footer .creator-links a.pill {
+        display: inline-block;
+        color: #ffd94d;
+        text-decoration: none;
+        border: 1.5px solid rgba(255, 217, 77, 0.8);
+        border-radius: 999px;
+        padding: 3px 12px;
+        font-size: 13px;
+        background: rgba(255, 217, 77, 0.08);
+        white-space: nowrap;
+    }
+}

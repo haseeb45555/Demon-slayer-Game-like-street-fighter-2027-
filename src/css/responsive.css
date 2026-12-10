@@ -1,0 +1,203 @@
+@media (max-width: 1280px){
+    header h1 {
+        font-size: 3rem;
+    }
+
+    .character-select .character-list{
+        width: 110px;
+        max-width: 110px;
+    }
+
+    .character-select .character-list .character {
+        height: 64px;
+        width: 100%;
+    }
+}
+
+
+
+
+
+
+
+@media (max-width: 850px) {
+    .versus {
+        font-size: 72px;
+    }
+}
+
+
+
+
+
+
+
+
+@media (max-width: 767px){
+
+    body::before {
+        background-image: url('../imagens/Mobile-bg.jpg');
+        background-size: cover;
+        background-repeat: repeat;
+    }
+
+    .versus {
+        font-size: 56px;
+    }
+
+    main{
+        padding: 0 5px;
+        justify-content: start;
+    }
+
+    header h1 {
+        font-size: 1.5rem;
+        margin-bottom: 2rem;
+    }
+
+    .character-select .character-large img {
+        height: 250px;
+    }
+
+    
+
+    .character-select .character-list .character {
+        height: 48px;
+        width: 100%;
+    }
+
+    .button {
+        left: 50px;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+@media (max-width: 500px){
+
+
+    body::before {
+        background-image: url('../imagens/Mobile-bg.jpg');
+        background-size: cover;
+        background-repeat: no-repeat;
+    }
+
+    /* v4.2: no horizontal overflow at phone widths (~390px) */
+    body, main {
+        overflow-x: hidden;
+    }
+    .match-setup {
+        gap: 10px;
+        padding: 8px;
+    }
+    .setup-btn {
+        font-size: 13px;
+        padding: 6px 10px;
+    }
+
+    header h1{
+        font-size: 1.2rem;
+        margin-bottom: 2rem;
+    }
+
+    .button {
+        left: 0px;
+        height: 30px;
+        width: 80px;
+        font-size: 20px;
+    }
+
+    .start-button {
+        width: 220px;
+        height: 46px;
+        font-size: 20px;
+        bottom: 4px;
+    }
+
+    .select-hud {
+        gap: 8px;
+    }
+
+    .select-portrait {
+        width: 40px;
+        height: 40px;
+    }
+
+    .select-hud-name {
+        font-size: 0.9rem;
+    }
+
+    .select-timer {
+        font-size: 32px;
+    }
+
+    .character-select .character-large img{
+        height: 200px;
+    }
+
+    .character-select .character-large.character-player-1 {
+        width: 42%;
+        height: auto;
+        transform: none;
+        animation: fadeinMove 1s;
+    }
+
+    .character-list {
+        top: 46%;
+    }
+
+    .versus {
+        font-size: 44px;
+        top: 36%;
+    }
+
+    .character-select .character-large.character-player-2 {
+        width: 42%;
+        height: auto;
+        transform: none;
+        animation: fadeinMove2 1s;
+    }
+
+
+    .character-select .character-large .name h2{
+        font-size: 1.2rem;
+        margin-top: 6px;
+    }
+
+    .fighter-info {
+        display: none;
+    }
+}
+
+@media (max-height: 555px){
+    .character-select .character-list .character {
+        height: 52px;
+        width: 100%;
+    }
+
+    .character-list {
+        height: min(52vh, 420px);
+    }
+
+}
+
+@media (max-height: 660px){
+    .character-select .character-list .character {
+        height: 52px;
+        width: 100%;
+    }
+
+    .character-list {
+        height: min(52vh, 420px);
+    }
+
+}
+
