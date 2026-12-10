@@ -301,7 +301,12 @@ const AudioEngine = (function () {
                     stopMusic()
                     startGurenge()
                 }, { once: true })
-                startMusic('menu')
+                // v4.6: NO placeholder synth tune while Gurenge loads (it was the wrong
+                // song people heard on the menu). The synth only plays if the file
+                // really fails to load.
+                gurengeEl.addEventListener('error', function () {
+                    if (menuMusicWanted) startMusic('menu')
+                }, { once: true })
                 return
             }
             startMusic('menu')
