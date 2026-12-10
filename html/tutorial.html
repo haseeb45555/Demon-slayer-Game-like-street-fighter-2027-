@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutorial — Demon Slayer</title>
+    <link rel="shortcut icon" href="../src/imagens/demonslayer-logo.png?v=4.4" type="image/x-icon">
+    <link rel="stylesheet" href="../src/css/reset.css?v=4.4">
+    <link rel="stylesheet" href="../src/css/fonts.css?v=4.4">
+    <link rel="stylesheet" href="../src/css/pages.css?v=4.4">
+</head>
+<body>
+    <div class="page">
+        <div class="page-header">
+            <h1>TUTORIAL</h1>
+            <div class="page-sub">HOW TO FIGHT LIKE A HASHIRA</div>
+        </div>
+
+        <div class="panel">
+            <h2>GOAL</h2>
+            <p>Best of 3 rounds. Drain the enemy health bar to win a round — first to 2 round wins takes the match. If the 60-second timer runs out, the fighter with more health wins the round. If both reach 1 round each, the FINAL ROUND decides everything.</p>
+        </div>
+
+        <div class="panel">
+            <h2>PLAYER 1 CONTROLS</h2>
+            <table class="ctrl-table">
+                <tr><th>Action</th><th>Keys</th></tr>
+                <tr><td>Move</td><td><span class="key">A</span><span class="key">D</span></td></tr>
+                <tr><td>Jump (double jump)</td><td><span class="key">W</span></td></tr>
+                <tr><td>Block (hold)</td><td><span class="key">S</span></td></tr>
+                <tr><td>Attack</td><td><span class="key">SPACE</span> or <span class="key">J</span> or <span class="key">LEFT CLICK</span></td></tr>
+                <tr><td>Heavy Attack</td><td><span class="key">F</span> or <span class="key">K</span></td></tr>
+                <tr><td>Dash</td><td>Double-tap <span class="key">A</span> or <span class="key">D</span></td></tr>
+                <tr><td>Special Attack (needs 1 SUPER level)</td><td><span class="key">SHIFT</span></td></tr>
+                <tr><td>Ultimate (needs FULL SUPER meter)</td><td><span class="key">Q</span></td></tr>
+                <tr><td>Taunt</td><td><span class="key">T</span></td></tr>
+                <tr><td>Pause</td><td><span class="key">ESC</span> or <span class="key">P</span></td></tr>
+            </table>
+        </div>
+
+        <div class="panel">
+            <h2>PLAYER 2 / CPU CONTROLS</h2>
+            <table class="ctrl-table">
+                <tr><th>Action</th><th>Keys</th></tr>
+                <tr><td>Move</td><td><span class="key">&#8592;</span><span class="key">&#8594;</span></td></tr>
+                <tr><td>Jump (double jump)</td><td><span class="key">&#8593;</span></td></tr>
+                <tr><td>Block (hold)</td><td><span class="key">&#8595;</span></td></tr>
+                <tr><td>Attack</td><td><span class="key">3</span></td></tr>
+                <tr><td>Heavy Attack</td><td><span class="key">0</span></td></tr>
+                <tr><td>Dash</td><td>Double-tap <span class="key">&#8592;</span> or <span class="key">&#8594;</span></td></tr>
+                <tr><td>Special Attack (needs 1 SUPER level)</td><td><span class="key">1</span></td></tr>
+                <tr><td>Ultimate (needs FULL SUPER meter)</td><td><span class="key">2</span></td></tr>
+                <tr><td>Taunt</td><td><span class="key">9</span></td></tr>
+            </table>
+            <p style="margin-top:10px">In VS CPU mode the computer controls Player 2 by itself. Pick VS PLAYER 2 on the character select screen to fight a friend on the same keyboard.</p>
+        </div>
+
+        <div class="panel">
+            <h2>COMBOS</h2>
+            <ul>
+                <li>Land hits quickly one after another to build a combo — the counter shows your hits and each 3rd hit in a combo deals bonus damage.</li>
+                <li>Your combo resets if 1.5 seconds pass without a hit, or if the enemy hits you.</li>
+                <li>Every landed hit fills your Drive Gauge and SUPER meter. Getting hit also builds a little SUPER.</li>
+            </ul>
+        </div>
+
+        <div class="panel">
+            <h2>SPECIAL &amp; ULTIMATE</h2>
+            <ul>
+                <li><b>SPECIAL (1 SUPER level):</b> a stronger strike with a big energy burst — 3x damage and a longer reach.</li>
+                <li><b>ULTIMATE (FULL SUPER meter):</b> a cinematic finisher in your fighter's colour — huge damage, screen shake and a flash. Save it for the final round!</li>
+                <li>Each fighter has their own colour: Tanjiro blue water, Zenitsu yellow lightning, Nezuko pink demon art, Inosuke orange beast breath, Rengoku red flame, Giyu deep blue water.</li>
+            </ul>
+        </div>
+
+        <div class="panel">
+            <h2>TIPS</h2>
+            <ul>
+                <li>Blocking cuts incoming damage to a quarter — hold block when the enemy is attacking, then strike back.</li>
+                <li>Dash through the enemy to escape the corner or close the distance fast.</li>
+                <li>Jump attacks catch blockers — mix jumps, dashes and heavy attacks so the enemy cannot predict you.</li>
+                <li>Watch the round pips under the health bars: 2 pips wins the match.</li>
+            </ul>
+        </div>
+
+        <div class="page-actions">
+            <button class="btn-gold" id="tut-back">BACK TO MENU</button>
+            <button class="btn-dark" id="tut-fight">START FIGHT</button>
+        </div>
+    </div>
+
+    <script src="../src/js/settings.js?v=4.4"></script>
+    <script src="../src/js/audio.js?v=4.4"></script>
+    <script>
+        document.getElementById('tut-back').addEventListener('click', () => {
+            AudioEngine.unlock(); AudioEngine.click();
+            window.location.href = '../index.html'
+        })
+        document.getElementById('tut-fight').addEventListener('click', () => {
+            AudioEngine.unlock(); AudioEngine.click();
+            window.location.href = 'character-select.html'
+        })
+        document.addEventListener('pointerdown', function once(){
+            AudioEngine.unlock()
+            AudioEngine.startMenuMusic()
+            document.removeEventListener('pointerdown', once)
+        })
+    </script>
+</body>
+</html>

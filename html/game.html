@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link rel="shortcut icon" href="../src/imagens/demonslayer-logo.png?v=4.4" type="image/x-icon">
+    <link rel="stylesheet" href="../src/css/game.css?v=4.4">
+    <link rel="stylesheet" href="../src/css/fonts.css?v=4.4">
+    <link rel="stylesheet" href="../src/css/reset.css?v=4.4">
+    <title>Demon Slayer Game</title>
+</head>
+<body>
+    <!-- red container div -->
+    <div class="game-display">
+        <div class="players-info">
+            <div class="hud-side hud-p1">
+                <div class="hud-portrait">
+                    <img class="character1-icon" src="" alt="">
+                    <span class="player-tag">P1</span>
+                </div>
+                <div class="player1-info">
+                    <div class="character1-name">Kamado Tanjiro</div>
+                    <div class="player1-health">
+                        <div class="lose-health-P1"></div>
+                        <div class="health-quantity-P1"></div>
+                    </div>
+                    <div class="round-pips" id="pips-p1"><span class="pip"></span><span class="pip"></span></div>
+                    <div class="player1-stamina drive-gauge" id="drive-p1">
+                        <span class="drive-seg"></span><span class="drive-seg"></span><span class="drive-seg"></span><span class="drive-seg"></span><span class="drive-seg"></span><span class="drive-seg"></span>
+                        <span class="drive-label">DRIVE GAUGE</span>
+                    </div>
+                    <div class="combo-label" id="combo-p1"></div>
+                </div>
+            </div>
+            <div class="timer-block">
+                <div class="vs-label">VS</div>
+                <div id="timer" class="timer">60</div>
+                <div class="round-label">ROUND 1</div>
+            </div>
+            <div class="hud-side hud-p2">
+                <div class="player2-info">
+                    <div class="character2-name">Agatsuma Zenitsu</div>
+                    <div class="player2-health">
+                        <div class="lose-health-P2"></div>
+                        <div class="health-quantity-P2"></div>
+                    </div>
+                    <div class="round-pips" id="pips-p2"><span class="pip"></span><span class="pip"></span></div>
+                    <div class="player2-stamina drive-gauge" id="drive-p2">
+                        <span class="drive-seg"></span><span class="drive-seg"></span><span class="drive-seg"></span><span class="drive-seg"></span><span class="drive-seg"></span><span class="drive-seg"></span>
+                        <span class="drive-label">DRIVE GAUGE</span>
+                    </div>
+                    <div class="combo-label" id="combo-p2"></div>
+                </div>
+                <div class="hud-portrait">
+                    <img class="character2-icon" src="" alt="">
+                    <span class="player-tag" id="player2-tag">CPU</span>
+                </div>
+            </div>
+        </div>
+        <div class="super-meter super-p1">
+            <span class="super-level" id="super-level-p1">0</span>
+            <span class="super-title">SUPER</span>
+            <div class="super-bar"><div class="super-fill" id="super-fill-p1"></div></div>
+        </div>
+        <div class="super-meter super-p2">
+            <div class="super-bar"><div class="super-fill" id="super-fill-p2"></div></div>
+            <span class="super-title">SUPER</span>
+            <span class="super-level" id="super-level-p2">0</span>
+        </div>
+        <canvas></canvas>
+
+        <!-- v4.4: mobile touch controls (rebuilt) — a FLOATING stick on the left
+             (left/right = move, up = jump, down = block, flick twice = dash)
+             and action buttons on the right, all wired to the same functions as
+             the keyboard. Shown only on real touch screens (body.touch, set in
+             game.js); see game.css. VS CPU is the mobile mode. -->
+        <div id="touch-controls">
+            <button id="touch-btn-pause" class="touch-btn touch-pause" aria-label="Pause">&#10074;&#10074;</button>
+            <div id="touch-stick-zone" class="touch-stick-zone">
+                <div id="touch-stick-base" class="touch-stick-base"><div id="touch-stick-knob" class="touch-stick-knob"></div></div>
+            </div>
+            <div class="touch-actions">
+                <button id="touch-btn-jump" class="touch-btn t-jump">JUMP</button>
+                <button id="touch-btn-dash" class="touch-btn t-dash">DASH</button>
+                <button id="touch-btn-special" class="touch-btn t-spcl">SPCL</button>
+                <button id="touch-btn-ultimate" class="touch-btn touch-ult t-ult">ULT</button>
+                <button id="touch-btn-block" class="touch-btn t-block">BLOCK</button>
+                <button id="touch-btn-heavy" class="touch-btn t-heavy">HEAVY</button>
+                <button id="touch-btn-attack" class="touch-btn touch-main t-atk">ATK</button>
+            </div>
+        </div>
+
+        <!-- v4.4: portrait warning (touch devices only) — the match auto-pauses
+             in portrait and this hint asks the player to turn the phone. -->
+        <div id="rotate-hint"><div class="rotate-box"><div class="rotate-icon">&#10227;</div><div class="rotate-title">ROTATE YOUR PHONE</div><div class="rotate-sub">Turn it sideways (landscape) to fight</div></div></div>
+
+        <!-- v4.1: version badge on the fight screen itself, so the player can
+             always confirm which version is running. (Restored from v3.7 —
+             the user's v4 was built on v3.6, which had no badge here.) -->
+        <div id="version-badge" class="version-badge">v4.4</div>
+
+        <!-- v3: ultimate cinematic flash -->
+        <div id="ult-flash"></div>
+
+        <!-- v3: round / FIGHT / K.O. banner -->
+        <div id="round-banner"><div class="banner-text">ROUND 1</div><div class="banner-sub"></div></div>
+
+        <!-- v3: pause menu -->
+        <div id="pause-menu" class="overlay">
+            <div class="overlay-panel">
+                <h2 class="overlay-title">PAUSED</h2>
+                <div id="pause-stats" class="pause-stats"></div>
+                <div class="overlay-buttons">
+                    <button onclick="togglePause()" class="menu-btn gold">RESUME</button>
+                    <button onclick="rematch()" class="menu-btn">RESTART MATCH</button>
+                    <!-- v4.2: pause-menu tutorial — how to play, without leaving the match -->
+                    <button onclick="openPauseTutorial()" class="menu-btn" id="pause-tutorial-btn">HOW TO PLAY</button>
+                    <button onclick="toggleFullscreen()" class="menu-btn touch-only">FULLSCREEN</button>
+                    <button onclick="changeCharacter()" class="menu-btn">CHANGE CHARACTER</button>
+                    <button onclick="quitToMenu()" class="menu-btn">QUIT TO MENU</button>
+                </div>
+                <div class="pause-controls">
+                    <div>P1 — A/D move &nbsp; W jump &nbsp; SPACE or J or Left Click attack &nbsp; F or K heavy &nbsp; S block</div>
+                    <div>P1 — SHIFT special &nbsp; Q ultimate &nbsp; T taunt &nbsp; double-tap A/D dash</div>
+                    <div>P2 — Arrows move/jump &nbsp; 3 attack &nbsp; 0 heavy &nbsp; &#8595; block</div>
+                    <div>P2 — 1 special &nbsp; 2 ultimate &nbsp; 9 taunt &nbsp; ESC / P pause</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- v4.2: pause-menu tutorial overlay — the full controls list (same
+             content as the main-menu Tutorial screen). Sits above the pause
+             menu; the game stays paused while it is open. -->
+        <div id="pause-tutorial" class="overlay tutorial-overlay">
+            <div class="overlay-panel tutorial-panel">
+                <h2 class="overlay-title">HOW TO PLAY</h2>
+                <div class="tutorial-body">
+                    <h3>GOAL</h3>
+                    <p>Best of 3 rounds. Drain the enemy health bar to win a round — first to 2 round wins takes the match. If the 60-second timer runs out, the fighter with more health wins the round.</p>
+                    <h3>PLAYER 1 CONTROLS</h3>
+                    <table class="ctrl-table">
+                        <tr><th>Action</th><th>Keys</th></tr>
+                        <tr><td>Move</td><td><span class="key">A</span> <span class="key">D</span></td></tr>
+                        <tr><td>Jump (double jump)</td><td><span class="key">W</span></td></tr>
+                        <tr><td>Block (hold)</td><td><span class="key">S</span></td></tr>
+                        <tr><td>Attack</td><td><span class="key">SPACE</span> or <span class="key">J</span> or <span class="key">LEFT CLICK</span></td></tr>
+                        <tr><td>Heavy Attack</td><td><span class="key">F</span> or <span class="key">K</span></td></tr>
+                        <tr><td>Dash</td><td>Double-tap <span class="key">A</span> or <span class="key">D</span></td></tr>
+                        <tr><td>Special (needs 1 SUPER level)</td><td><span class="key">SHIFT</span></td></tr>
+                        <tr><td>Ultimate (needs FULL SUPER)</td><td><span class="key">Q</span></td></tr>
+                        <tr><td>Taunt</td><td><span class="key">T</span></td></tr>
+                        <tr><td>Pause</td><td><span class="key">ESC</span> or <span class="key">P</span></td></tr>
+                    </table>
+                    <h3>PLAYER 2 CONTROLS</h3>
+                    <table class="ctrl-table">
+                        <tr><th>Action</th><th>Keys</th></tr>
+                        <tr><td>Move</td><td><span class="key">&#8592;</span> <span class="key">&#8594;</span></td></tr>
+                        <tr><td>Jump (double jump)</td><td><span class="key">&#8593;</span></td></tr>
+                        <tr><td>Block (hold)</td><td><span class="key">&#8595;</span></td></tr>
+                        <tr><td>Attack</td><td><span class="key">3</span></td></tr>
+                        <tr><td>Heavy Attack</td><td><span class="key">0</span></td></tr>
+                        <tr><td>Dash</td><td>Double-tap <span class="key">&#8592;</span> or <span class="key">&#8594;</span></td></tr>
+                        <tr><td>Special (needs 1 SUPER level)</td><td><span class="key">1</span></td></tr>
+                        <tr><td>Ultimate (needs FULL SUPER)</td><td><span class="key">2</span></td></tr>
+                        <tr><td>Taunt</td><td><span class="key">9</span></td></tr>
+                    </table>
+                    <h3>TIPS</h3>
+                    <p>Blocking cuts incoming damage to a quarter. Land hits quickly to build a combo — every 3rd hit in a combo deals bonus damage. Every hit fills your SUPER meter: 1 level for a Special, FULL meter for an Ultimate.</p>
+                    <p class="mobile-note">On a phone (landscape): touch the left side to get the joystick — left/right to move, push UP to jump, push DOWN to block, flick the same way twice to dash. Right side: ATK (hold to keep attacking), HEAVY, SPCL, ULT, JUMP, BLOCK, DASH. VS PLAYER 2 needs a keyboard.</p>
+                </div>
+                <div class="overlay-buttons">
+                    <button onclick="closePauseTutorial()" class="menu-btn gold">BACK TO PAUSE</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- v3: enhanced match ending -->
+        <!-- v4.4: photo-first layout — the end photo is the dominant visual:
+             large, on the left, fully in view with no scrolling. The winner
+             portrait / name / rounds / buttons sit in the info column on the
+             right. On narrow screens the layout stacks (photo on top). -->
+        <div id="match-end" class="overlay">
+            <div class="overlay-panel match-end-panel">
+                <div class="match-end-body">
+                    <div class="match-end-photo">
+                        <!-- v3.5: the user's own photo as the LOSE screen — shown only
+                             when P1 loses the whole match (see endMatch in game.js). -->
+                        <div class="match-lose-art" id="match-lose-art"><img id="match-lose-img" src="../assets/lose-screen.jpg?v=4.4" alt="You lost the match" onerror="loseImgFallback()"><div class="end-photo-fallback lose-fallback" id="match-lose-fallback">YOU LOSE</div></div>
+                        <!-- v3.6: the user's own photo as the WIN screen — shown only
+                             when P1 wins the whole match (see endMatch in game.js). -->
+                        <div class="match-win-art" id="match-win-art"><img id="match-win-img" src="../assets/win-screen.jpg?v=4.4" alt="You won the match" onerror="winImgFallback()"><div class="end-photo-fallback win-fallback" id="match-win-fallback">YOU WIN</div></div>
+                    </div>
+                    <div class="match-end-info">
+                        <div class="match-winner-art" id="match-winner-art-wrap"><img id="match-winner-art" src="" alt=""></div>
+                        <h2 id="match-winner-name" class="overlay-title">WINNER</h2>
+                        <div class="winner-sub">WINS THE MATCH</div>
+                        <div id="match-rounds" class="match-rounds"></div>
+                        <div class="overlay-buttons">
+                            <button onclick="rematch()" class="menu-btn gold">REMATCH</button>
+                            <button onclick="changeCharacter()" class="menu-btn">CHANGE CHARACTER</button>
+                            <button onclick="quitToMenu()" class="menu-btn">MAIN MENU</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../src/js/settings.js?v=4.4"></script>
+    <script src="../src/js/sprite-default-settings.js?v=4.4"></script>
+    <script src="../src/js/utils.js?v=4.4"></script>
+    <script src="../src/js/classes.js?v=4.4"></script>
+    <script src="../src/js/audio.js?v=4.4"></script>
+    <script src="../src/js/ai.js?v=4.4"></script>
+    <script src="../src/js/game.js?v=4.4"></script>
+</body>
+</html>

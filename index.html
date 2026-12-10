@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Demon Slayer</title>
+    <link rel="shortcut icon" href="./src/imagens/demonslayer-logo.png?v=4.4" type="image/x-icon">
+    <link rel="stylesheet" href="./src/css/transition.css?v=4.4">
+    <link rel="stylesheet" href="./src/css/mobile.css?v=4.4">
+    <link rel="stylesheet" href="./src/css/menu.css?v=4.4">
+    <link rel="stylesheet" href="./src/css/fonts.css?v=4.4">
+    <link rel="stylesheet" href="./src/css/reset.css?v=4.4">
+    <link rel="stylesheet" href="./src/css/animations.css?v=4.4">
+</head>
+<body>
+    <div id="loading-screen" class="loading-screen">
+        <div class="loading-inner">
+            <img class="loading-logo" src="./src/imagens/demonslayer-logo.png?v=4.4" alt="Demon Slayer">
+            <div class="loading-title">DEMON SLAYER</div>
+            <div class="loading-bar"><div id="load-bar-fill" class="loading-bar-fill"></div></div>
+            <div class="loading-pct"><span id="load-pct">0</span>%</div>
+            <div class="loading-tip">TIP: Press SHIFT for a Special Attack when your SUPER meter glows.</div>
+        </div>
+    </div>
+
+    <!-- v3.3: main-menu video background — user's Tanjiro vs Rui clip, full-screen
+         behind the menu. Hidden until it can actually play (see index.js): if the
+         video fails, the menu keeps its v3.2 look (gradient + art + petals). -->
+    <video id="menu-bg-video" src="assets/video/fight-bg.mp4?v=4.4" muted loop autoplay playsinline preload="auto"></video>
+    <div id="menu-bg-overlay"></div>
+
+    <canvas id="menu-fx"></canvas>
+
+    <div class="container">
+        <div class="illustration">
+            <img src="src/imagens/menu-illustration.webp?v=4.4" aria-hidden="true"/>
+        </div>
+        <nav class="menu">
+            <form>
+                <label for="resolucao">Refresh rate</label>
+                <select name="resolucao" id="resolucao">
+                    <option value="1920x1080">120 Hz</option>
+                    <option value="1280x720">60 Hz</option>
+                </select>
+            </form>
+            <img class="logo" src="src/imagens/demonslayer-logo.png?v=4.4" alt="Demon Slayer">
+            <div class="menu-tagline">KIMETSU NO YAIBA &bull; FAN FIGHTING GAME</div>
+            <ul class="button-list">
+                <li><button class="active" onclick="startGame()">Start Game</button></li>
+                <li><button class="active" onclick="openOptions()">Options</button></li>
+                <li><button class="active" onclick="openTutorial()">Tutorial</button></li>
+                <li><button class="active" onclick="openCredits()">Credits</button></li>
+            </ul>
+            <!-- v4.4: footer rebuilt — one tidy row: version | creator + pill
+                 links | tribute. Items never wrap mid-phrase (see menu.css). -->
+            <div class="footer">
+                <span class="footer-version">FAN GAME &bull; v4.4</span>
+                <span class="creator-links">By <a href="https://www.linkedin.com/in/haseeb-ullah-0a64b9351/" target="_blank" rel="noopener">Haseeb Ullah</a>
+                    <a class="pill" href="https://github.com/haseeb45555" target="_blank" rel="noopener">GitHub</a>
+                    <a class="pill" href="https://www.linkedin.com/in/haseeb-ullah-0a64b9351/" target="_blank" rel="noopener">LinkedIn</a>
+                </span>
+                <span class="footer-tribute">A fan-made tribute</span>
+            </div>
+        </nav>
+    </div>
+
+    <script src="src/js/settings.js?v=4.4"></script>
+    <script src="src/js/audio.js?v=4.4"></script>
+    <script src="src/js/transition.js?v=4.4"></script>
+    <script src="src/js/index.js?v=4.4"></script>
+</body>
+</html>

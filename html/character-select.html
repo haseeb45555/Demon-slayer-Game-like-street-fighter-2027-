@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Character Select</title>
+    <link rel="shortcut icon" href="../src/imagens/demonslayer-logo.png?v=4.4" type="image/x-icon">
+    <link rel="stylesheet" href="../src/css/transition.css?v=4.4">
+    <link rel="stylesheet" href="../src/css/variables.css?v=4.4">
+    <link rel="stylesheet" href="../src/css/reset.css?v=4.4">
+    <link rel="stylesheet" href="../src/css/fonts.css?v=4.4">
+    <link rel="stylesheet" href="../src/css/animations.css?v=4.4">
+    <link rel="stylesheet" href="../src/css/style.css?v=4.4">
+    <link rel="stylesheet" href="../src/css/responsive.css?v=4.4">
+</head>
+<body>
+    <!-- v4.1: the user's own video as the select-screen background. It is a
+         recording of the old select screen, so it is blurred + darkened in CSS
+         (see #select-bg-video) — the old UI reads as a moody backdrop instead
+         of doubling up with the new UI. Muted, looping, select screen only. -->
+    <video id="select-bg-video" src="../assets/video/select-bg.mp4?v=4.4" muted loop autoplay playsinline preload="auto"></video>
+    <div id="select-bg-overlay"></div>
+
+    <div id="loading-screen" class="loading-screen">
+        <div class="loading-inner">
+            <img class="loading-logo" src="../src/imagens/demonslayer-logo.png?v=4.4" alt="Demon Slayer">
+            <div class="loading-title">DEMON SLAYER</div>
+            <div class="loading-bar"><div id="load-bar-fill" class="loading-bar-fill"></div></div>
+            <div class="loading-pct"><span id="load-pct">0</span>%</div>
+            <div class="loading-tip">TIP: Press SHIFT for a Special Attack when your SUPER meter glows.</div>
+        </div>
+    </div>
+    <main>
+         <header>
+             <button aria-label="Back to menu" class="back-button" id="back-button">
+                <img src="../src/imagens/left-arrow.webp?v=4.4" alt="left arrow">
+                <span class="back-label">MENU</span>
+             </button>
+            <h1>
+                CHARACTER SELECT
+            </h1>
+            <p class="select-subtitle">CHOOSE YOUR FIGHTER</p>
+        </header>
+        <div class="select-hud">
+            <div class="select-hud-side">
+                <img id="select-portrait-1" class="select-portrait" src="../src/imagens/tanjiro-icon.jpg?v=4.4" alt="Player 1">
+                <span class="side-tag tag-p1">P1</span>
+                <div class="select-hud-info">
+                    <div class="select-hud-row">
+                        <span class="select-hp-label">HP 100%</span>
+                        <span class="select-hud-name" id="select-name-1">KAMADO TANJIRO</span>
+                    </div>
+                    <div class="select-hp-bar"><div class="select-hp-fill p1"></div></div>
+                </div>
+            </div>
+            <div class="select-timer">60</div>
+            <div class="select-hud-side right">
+                <div class="select-hud-info">
+                    <div class="select-hud-row">
+                        <span class="select-hud-name" id="select-name-2">KAMADO TANJIRO</span>
+                        <span class="select-hp-label">HP 100%</span>
+                    </div>
+                    <div class="select-hp-bar"><div class="select-hp-fill p2"></div></div>
+                </div>
+                <span class="side-tag tag-p2">P2</span>
+                <img id="select-portrait-2" class="select-portrait" src="../src/imagens/tanjiro-icon.jpg?v=4.4" alt="Player 2">
+            </div>
+        </div>
+        <div class="character-select">
+<!--====================================== PLAYER 1 ===============================================================-->
+            <div class="character-large character-player-1">
+                <img src="../src/imagens/tanjiro.png?v=4.4" alt="Character selected player 1" id="character-player-1">
+                <div class="name">
+                    <h2 id="character-name-1">Kamado Tanjiro</h2>
+                </div>
+                <div class="fighter-info" id="fighter-info-1">
+                    <div class="fighter-style">WATER BREATHING</div>
+                    <div class="fighter-tags">WATER BREATHING &bull; BALANCED &bull; SWORD</div>
+                </div>
+            </div>
+<!--======================================= LIST ==============================================================-->
+            <ul class="character-list player-1">
+   
+            </ul>
+
+            <div class="versus">VS</div>
+            <button id="start-button" class="start-button">START BATTLE</button>
+            <ul class="character-list player-2">
+
+            </ul>
+<!--====================================== PLAYER 2 ===============================================================-->
+            <div class="character-large character-player-2">
+                <img src="../src/imagens/tanjiro.png?v=4.4" alt="Character selected player 2" id="character-player-2">
+                <div class="name">
+                    <h2 id="character-name-2">Kamado Tanjiro</h2>
+                </div>
+                <div class="fighter-info" id="fighter-info-2">
+                    <div class="fighter-style">WATER BREATHING</div>
+                    <div class="fighter-tags">WATER BREATHING &bull; BALANCED &bull; SWORD</div>
+                </div>
+            </div>
+<!--=====================================================================================================-->
+            </div>
+        <div class="match-setup">
+            <div class="setup-group">
+                <span class="setup-label">MODE</span>
+                <button class="setup-btn mode-btn selected" data-mode="cpu">VS CPU</button>
+                <button class="setup-btn mode-btn" data-mode="p2">VS PLAYER 2</button>
+            </div>
+            <div class="setup-group" id="level-group">
+                <span class="setup-label">CPU LEVEL</span>
+                <button class="setup-btn level-btn" data-level="easy">EASY</button>
+                <button class="setup-btn level-btn selected" data-level="normal">NORMAL</button>
+                <button class="setup-btn level-btn" data-level="hard">HARD</button>
+            </div>
+            <div class="setup-group">
+                <span class="setup-label">STAGE</span>
+                <button class="setup-btn stage-btn selected" data-stage="forest">FOREST CLEARING</button>
+                <button class="setup-btn stage-btn" data-stage="snow">SNOWY MOUNTAIN</button>
+                <button class="setup-btn stage-btn" data-stage="district">ENTERTAINMENT DISTRICT</button>
+            </div>
+        </div>
+    </main>
+
+    <script src="../src/js/settings.js?v=4.4"></script>
+    <script src="../src/js/audio.js?v=4.4"></script>
+    <script src="../src/js/transition.js?v=4.4"></script>
+    <script src="../src/js/character-select.js?v=4.4"></script>
+</body>
+</html>
