@@ -3,8 +3,45 @@ const context = canvas.getContext(`2d`)
 context.imageSmoothingEnabled = true
 context.imageSmoothingQuality = 'high'
 
-canvas.width = window.innerWidth
-canvas.height = window.innerHeight
+// ================================ v4.5: world size ===================================
+// All game logic (floor line, spawn points, walls, AI) works in WORLD pixels
+// (worldW x worldH), never in raw canvas pixels.
+//  * PC / mouse+keyboard: world = the window, 1:1 with the canvas — exactly as before.
+//  * Phones (touch): a short landscape screen (~390px tall) used to be the whole world,
+//    so the fighters (fixed ~150px tall) were HUGE and the stage floor sat under the
+//    thumbs. Now the world is a fixed 720px tall (like a small desktop window) and is
+//    drawn into a small internal canvas (<= 540px tall) that CSS stretches over the
+//    screen — correct fighter size AND far fewer pixels to paint (= smooth on phones).
+let worldW = window.innerWidth
+let worldH = window.innerHeight
+let renderScale = 1
+const MOBILE_WORLD_H = 720
+const MOBILE_MAX_INTERNAL_H = 540
+function sizeWorld() {
+    const vw = Math.max(1, window.innerWidth)
+    const vh = Math.max(1, window.innerHeight)
+    if (!IS_TOUCH_DEVICE) {
+        worldW = vw
+        worldH = vh
+        renderScale = 1
+        canvas.width = vw
+        canvas.height = vh
+    } else {
+        worldH = MOBILE_WORLD_H
+        worldW = Math.round(worldH * vw / vh)
+        const dpr = window.devicePixelRatio || 1
+        const internalH = Math.min(Math.round(vh * Math.min(dpr, 1.5)), MOBILE_MAX_INTERNAL_H)
+        renderScale = internalH / worldH
+        canvas.width = Math.round(worldW * renderScale)
+        canvas.height = internalH
+        canvas.style.width = vw + 'px'
+        canvas.style.height = vh + 'px'
+    }
+    // (resizing a canvas resets its context state)
+    context.imageSmoothingEnabled = true
+    context.imageSmoothingQuality = IS_TOUCH_DEVICE ? 'low' : 'high'
+}
+sizeWorld()
 
 context.fillRect(0,0,canvas.width,canvas.height)
 
@@ -21,7 +58,7 @@ const STAGES = {
     snow: { img: 'stage-snow.jpg', name: 'SNOWY MOUNTAIN', floor: 0.745 },
     district: { img: 'stage-district.jpg', name: 'ENTERTAINMENT DISTRICT', floor: 0.72 }
 }
-function groundY() { return Math.round(canvas.height * STAGES[stageId].floor) }
+function groundY() { return Math.round(worldH * STAGES[stageId].floor) }
 const stageId = STAGES[localStorage.getItem('stage')] ? localStorage.getItem('stage') : 'forest'
 const gameMode = localStorage.getItem('game-mode') || 'cpu'   // 'cpu' (default) or 'p2'
 CPUAI.enabled = gameMode === 'cpu'
@@ -32,7 +69,7 @@ const background = new SpriteScenery({
         y: 0
     },
     imageSrc: `../src/imagens/game-assets/${STAGES[stageId].img}`
-}, window.innerWidth, window.innerHeight)
+}, worldW, worldH)
 
 // v3.1: pre-render the stage to an offscreen canvas once — drawing the cached
 // bitmap each frame is far cheaper than re-scaling the JPEG every frame, which
@@ -110,7 +147,7 @@ const player1 = new Character({
     position: {
         // v3.1: spawn ON the ground, clearly on screen (was x=0, y=0 — the fighter
         // had to fall ~700px to the floor, so at low fps it floated for seconds)
-        x: Math.round(canvas.width * 0.15),
+        x: Math.round(worldW * 0.15),
         y: groundY() - 150
     },
     velocity: {
@@ -136,7 +173,7 @@ const player1 = new Character({
 const player2 = new Character({
     position:{
         // v3.1: spawn ON the ground, right side, fully visible (was x=W-80, y=0)
-        x: Math.round(canvas.width * 0.85) - 80,
+        x: Math.round(worldW * 0.85) - 80,
         y: groundY() - 150
     },
     velocity: {
@@ -348,9 +385,9 @@ function startRound(n) {
     // The old spawn (x=0 / x=W-80, y=0) put both fighters at the very top of
     // the screen, half behind the HUD, with ~700px to fall before they stood
     // on the floor — at low fps that looked like floating for seconds.
-    player1.position.x = Math.round(canvas.width * 0.15)
+    player1.position.x = Math.round(worldW * 0.15)
     player1.position.y = groundY() - 150
-    player2.position.x = Math.round(canvas.width * 0.85) - 80
+    player2.position.x = Math.round(worldW * 0.85) - 80
     player2.position.y = groundY() - 150
     player1.direction = 1
     player2.direction = -1
@@ -676,16 +713,18 @@ player1.direction = 1
 player2.direction = -1
 
 
-function animate() {
-    window.requestAnimationFrame(animate)
-    // v3.1: frame time (capped at 100ms) — drives the round timer, so the timer
-    // can only tick while frames are actually rendering.
+// v4.5: ONE game tick. Desktop calls it once per screen frame with the real frame
+// time (exactly the old behaviour). Phones call it at a fixed 60 Hz (see animate()),
+// so the fight runs at the right speed on 60 / 90 / 120 Hz screens and a slow phone
+// catches up instead of playing in slow motion.
+function gameStep(dt) {
     const now = performance.now()
-    const dt = lastFrameTime ? Math.min(now - lastFrameTime, 100) : 16.7
-    lastFrameTime = now
     const frozen = now < hitStopUntil
+    // world-space drawing: on phones renderScale shrinks the world into the small
+    // internal canvas; on PC it is 1 (identity)
+    context.setTransform(renderScale, 0, 0, renderScale, 0, 0)
     context.fillStyle = `black`
-    context.fillRect(0,0,canvas.width,canvas.height)
+    context.fillRect(0,0,worldW,worldH)
     context.save()
     if (shakeMag > 0.3 && dsSettings.effects) {
         context.translate((Math.random() - 0.5) * shakeMag, (Math.random() - 0.5) * shakeMag)
@@ -695,7 +734,7 @@ function animate() {
     }
     // v3.1: draw the pre-rendered stage (see renderBgCache) instead of
     // re-scaling the JPEG every frame.
-    if (bgCacheReady) context.drawImage(bgCache, 0, 0)
+    if (drawEnabled && bgCacheReady) context.drawImage(bgCache, 0, 0, worldW, worldH)
     else background.update()
     if (frozen || paused) {
         // frozen frame (hit-stop or pause menu open)
@@ -714,9 +753,9 @@ function animate() {
     // run ahead of (or behind) the rendered frames.
     if (matchState === 'intro') {
         introFrame++
-        const p1Target = Math.round(canvas.width * 0.24)
-        const p2Target = Math.round(canvas.width * 0.76) - 80
-        const step = Math.max(4, canvas.width * 0.006)
+        const p1Target = Math.round(worldW * 0.24)
+        const p2Target = Math.round(worldW * 0.76) - 80
+        const step = Math.max(4, worldW * 0.006)
         player1.position.x = approach(player1.position.x, p1Target, step)
         player2.position.x = approach(player2.position.x, p2Target, step)
         if (player1.position.x === p1Target) player1.switchSprite('idle')
@@ -877,6 +916,33 @@ function animate() {
 
     context.restore()
 }
+
+function animate() {
+    window.requestAnimationFrame(animate)
+    const now = performance.now()
+    // v3.1: frame time (capped at 100ms) — drives the round timer, so the timer
+    // can only tick while frames are actually rendering.
+    const frameDt = lastFrameTime ? Math.min(now - lastFrameTime, 100) : 16.7
+    lastFrameTime = now
+    if (!IS_TOUCH_DEVICE) {
+        gameStep(frameDt)
+        return
+    }
+    // ---- v4.5 phone loop: fixed 60 Hz logic, draw only the newest step ----
+    // +2.5ms tolerance so a 60 Hz screen's tiny timing jitter never skips a step.
+    stepAcc += frameDt
+    let steps = Math.floor((stepAcc + 2.5) / STEP_MS)
+    if (steps <= 0) return                       // 90/120 Hz screens: in-between frames do nothing
+    if (steps > 3) { steps = 3; stepAcc = 0 }    // very slow phone: don't spiral, just catch up 3 ticks
+    else stepAcc = Math.max(-3, stepAcc - steps * STEP_MS)
+    for (let i = 0; i < steps; i++) {
+        drawEnabled = (i === steps - 1)
+        gameStep(STEP_MS)
+    }
+    drawEnabled = true
+}
+const STEP_MS = 1000 / 60
+let stepAcc = 0
 
 animate()
 startRound(1)
@@ -1186,11 +1252,10 @@ window.addEventListener('blur', () => {
 // stage cache, clamp the fighters inside the canvas, and re-ground anyone
 // standing on the floor (the old code never handled resize at all).
 window.addEventListener('resize', () => {
-    canvas.width = window.innerWidth
-    canvas.height = window.innerHeight
+    sizeWorld()
     renderBgCache()
     for (const p of [player1, player2]) {
-        p.position.x = Math.max(0, Math.min(canvas.width - p.width, p.position.x))
+        p.position.x = Math.max(0, Math.min(worldW - p.width, p.position.x))
         if (isOnGround(p)) p.position.y = groundY() - p.height
     }
 })
@@ -1450,6 +1515,11 @@ function releaseStick() {
     bind('touch-btn-block',
         () => { btnBlocking = true; if (fightingNow()) p1BlockStart() },
         () => { btnBlocking = false; if (!stickBlocking) p1BlockEnd() })
+    const fullBtn = document.getElementById('touch-btn-full')
+    if (fullBtn) {
+        fullBtn.addEventListener('click', (e) => { e.preventDefault(); toggleFullscreen() })
+        fullBtn.addEventListener('contextmenu', (e) => e.preventDefault())
+    }
     const pauseBtn = document.getElementById('touch-btn-pause')
     if (pauseBtn) {
         pauseBtn.addEventListener('click', (e) => { e.preventDefault(); togglePause() })
@@ -1493,5 +1563,26 @@ function toggleFullscreen() {
     } catch (_) {}
     AudioEngine.click()
 }
+
+// v4.5: the first finger lift on the fight screen asks the browser for FULLSCREEN
+// (+ landscape lock where the browser allows it), so the address bar / system bars
+// stop eating the screen. Needs a real user gesture, which is why it waits for the
+// first touch. iPhone Safari has no element fullscreen — there, "Add to Home Screen"
+// (manifest.webmanifest + apple meta tags) gives the same full-screen look.
+document.addEventListener('pointerup', function autoFullscreen(e) {
+    if (e.pointerType !== 'touch') return
+    document.removeEventListener('pointerup', autoFullscreen, true)
+    const d = document
+    if (d.fullscreenElement || d.webkitFullscreenElement) return
+    const el = d.documentElement
+    const req = el.requestFullscreen || el.webkitRequestFullscreen
+    if (!req) return
+    try {
+        const pr = req.call(el)
+        if (pr && pr.then) pr.then(() => {
+            if (screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(() => {})
+        }).catch(() => {})
+    } catch (_) {}
+}, true)
 
 if (looksTouch) enableTouchMode()
