@@ -59,6 +59,9 @@ function openCredits(){
 function startMenuVideo(){
     const video = document.getElementById('menu-bg-video')
     if (!video) return
+    // v4.5: skip the 7.6 MB looping background video on phones (data + battery + lag).
+    // The menu keeps its art + petals. To bring the video back on phones, delete this line.
+    if (IS_TOUCH_DEVICE) { video.removeAttribute('src'); video.load(); return }
     const showVideo = () => { document.body.classList.add('video-on') }
     const hideVideo = () => { document.body.classList.remove('video-on') }
     video.addEventListener('canplay', showVideo)
