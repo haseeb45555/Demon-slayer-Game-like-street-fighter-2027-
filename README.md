@@ -3,7 +3,7 @@
 **A fan-made 2D fighting game in the style of Street Fighter, inspired by *Demon Slayer: Kimetsu no Yaiba*. Pick a fighter, choose your stage, and fight — against the CPU or a friend on the same keyboard.**
 
 > ⚠️ Fan game, made for fun. Not affiliated with Koyoharu Gotouge, Shueisha, ufotable or Aniplex. Non-commercial tribute — please support the official release.
-
+how to play link play online https://demon-slayer-game-2027-amber.vercel.app/
 ## Screenshots
 
 ![image alt](https://github.com/haseeb45555/Demon-slayer-Game-like-street-fighter-2027-/blob/0fb5e1d1a7ced8425ac49184f5a03459bfd21d42/Annotation%202026-12-09%20192056.png)
