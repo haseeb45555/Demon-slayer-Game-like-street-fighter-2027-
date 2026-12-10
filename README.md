@@ -6,11 +6,11 @@
 
 ## Screenshots
 
-![Main menu](screenshots/main-menu.png)
+![image alt](https://github.com/haseeb45555/Demon-slayer-Game-like-street-fighter-2027-/blob/0fb5e1d1a7ced8425ac49184f5a03459bfd21d42/Annotation%202026-12-09%20192056.png)
 
-![WIN screen](screenshots/win-screen.jpg)
+![image alt](https://github.com/haseeb45555/Demon-slayer-Game-like-street-fighter-2027-/blob/0fb5e1d1a7ced8425ac49184f5a03459bfd21d42/Annotation%202026-12-09%20192255.png)
 
-![LOSS screen](screenshots/lose-screen.jpg)
+
 
 ## About
 
@@ -134,3 +134,4 @@ screenshots/               # Screenshots used in this README
 - LinkedIn: https://www.linkedin.com/in/haseeb-ullah-0a64b9351/
 
 Found a bug or have an idea? Open an Issue — suggestions are welcome.
+![image alt](https://github.com/haseeb45555/Demon-slayer-Game-like-street-fighter-2027-/blob/0fb5e1d1a7ced8425ac49184f5a03459bfd21d42/Screenshot_9-12-2026_192142_.jpeg)
