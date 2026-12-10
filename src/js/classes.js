@@ -1,3 +1,8 @@
+// v4.5: on phones the fight logic runs in fixed 60 Hz steps and only the LAST
+// step of each screen frame is actually drawn (game.js animate()). When a slow
+// phone has to catch up, the extra steps skip all drawing. Desktop: always true.
+let drawEnabled = true
+
 class SpriteScenery {
     constructor({position , imageSrc}, width, height){
         this.position = position
@@ -8,6 +13,7 @@ class SpriteScenery {
     }
 
     draw() {
+        if (!drawEnabled) return
         context.drawImage(this.image, this.position.x, this.position.y, this.width, this.height)
     }
 
@@ -33,6 +39,7 @@ class Sprite {
     }
 
     draw() {
+        if (!drawEnabled) return
         const cx = this.position.x + 40
         const cy = this.position.y + 75
         // v3: dash afterimages (ghost trail)
@@ -95,7 +102,9 @@ class Sprite {
         context.rotate(this.fxTilt || 0)
         context.scale(1, this.fxScaleY || 1)
         context.translate(-feetX, -feetY + bounceY)
-        if (this.fxFlash > 0) {
+        // v4.5: ctx.filter is software-rendered on most phones (big lag spike on
+        // every hit). On touch devices the hit flash is a cheap additive pass instead.
+        if (this.fxFlash > 0 && !IS_TOUCH_DEVICE) {
             try { context.filter = `brightness(${1 + this.fxFlash * 2})` } catch (e) {}
         }
         context.drawImage(
@@ -109,6 +118,21 @@ class Sprite {
             (this.image.width / this.framesMax) * this.scale,
             this.image.height * this.scale
         )
+        if (this.fxFlash > 0 && IS_TOUCH_DEVICE) {
+            context.globalCompositeOperation = 'lighter'
+            context.globalAlpha = Math.min(0.55, this.fxFlash * 0.55)
+            context.drawImage(
+                this.image,
+                this.framesCurrent * (this.image.width / this.framesMax),
+                0,
+                this.image.width / this.framesMax,
+                this.image.height,
+                this.position.x - this.offset.x,
+                this.position.y - this.offset.y,
+                (this.image.width / this.framesMax) * this.scale,
+                this.image.height * this.scale
+            )
+        }
         context.restore()
 
         if(keys.Control.pressed){
@@ -254,8 +278,8 @@ class Character extends Sprite {
         //Collision with walls
         if(this.position.x <= 0) {
             this.position.x = 0
-        } else if (this.position.x + this.width >= canvas.width){
-            this.position.x = canvas.width - this.width
+        } else if (this.position.x + this.width >= worldW){
+            this.position.x = worldW - this.width
         }
 
         // Defeat checker
