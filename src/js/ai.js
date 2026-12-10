@@ -179,7 +179,7 @@ function aiSteer(now, s) {
     }
     // never walk into a wall
     if (dir === -1 && me.position.x < 30) dir = 0
-    if (dir === 1 && me.position.x + me.width > canvas.width - 30) dir = 0
+    if (dir === 1 && me.position.x + me.width > worldW - 30) dir = 0
     CPUAI.moveDir = dir
     keys.ArrowLeft.pressed = dir === -1
     keys.ArrowRight.pressed = dir === 1
