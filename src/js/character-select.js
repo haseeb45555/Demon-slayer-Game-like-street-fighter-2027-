@@ -149,6 +149,51 @@ characters.forEach( character =>{
 
 
 
+
+// v4.6: the big fighter art is a 0.3-1.5 MB PNG. A browser keeps showing the OLD picture
+// until the new one has fully downloaded, so on a phone / slow connection the name and
+// icon changed but the model looked "stuck". Now: (1) every fighter PNG is preloaded in the
+// background as soon as the page opens, (2) the old model is dimmed while the new one loads,
+// (3) the new model is swapped in the moment it is ready (and only if it is still the
+// one you picked, so fast clicking can never show the wrong fighter).
+const modelCache = {}
+function modelUrl(id) { return `../src/imagens/${id}.png?v=4.4` }
+function preloadModel(id) {
+    if (modelCache[id]) return modelCache[id]
+    const im = new Image()
+    im.decoding = 'async'
+    im.src = modelUrl(id)
+    modelCache[id] = im
+    return im
+}
+function showLargeModel(img, id) {
+    img.className = ''
+    img.dataset.want = id
+    const pre = preloadModel(id)
+    const apply = () => {
+        if (img.dataset.want !== id) return
+        img.src = modelUrl(id)
+        img.style.opacity = ''
+        img.style.transition = ''
+    }
+    if (pre.complete && pre.naturalWidth > 0) { apply(); return }
+    img.style.transition = 'opacity 0.15s'
+    img.style.opacity = '0.35'
+    pre.addEventListener('load', apply, { once: true })
+    pre.addEventListener('error', () => {
+        // retry once with a cache-busting url, then give up gracefully
+        if (img.dataset.want !== id) return
+        img.src = modelUrl(id) + '&r=' + Date.now()
+        img.style.opacity = ''
+    }, { once: true })
+}
+window.addEventListener('load', () => {
+    document.querySelectorAll('.player-1 .character').forEach((c) => {
+        const id = c.attributes.id && c.attributes.id.value
+        if (id) setTimeout(() => preloadModel(id), 300)
+    })
+})
+
 const charactersPlayer1 = document.querySelectorAll('.player-1 .character')
 const charactersPlayer2 = document.querySelectorAll('.player-2 .character')
 charactersPlayer1[0].classList.add('player-1-selected')
@@ -167,8 +212,7 @@ charactersPlayer1.forEach((character) => {
         const idSelected = character.attributes.id.value
 
         const imagePlayer1 = document.getElementById('character-player-1')
-        imagePlayer1.src = `../src/imagens/${idSelected}.png?v=4.4`
-        imagePlayer1.className = ''
+        showLargeModel(imagePlayer1, idSelected)
 
         const player1Name = document.getElementById('character-name-1')
         const selectedName = character.getAttribute('data-name')
@@ -189,8 +233,7 @@ charactersPlayer2.forEach((character) => {
         const idSelected = character.attributes.id.value
 
         const imagePlayer2 = document.getElementById('character-player-2')
-        imagePlayer2.src = `../src/imagens/${idSelected}.png?v=4.4`
-        imagePlayer2.className = ''
+        showLargeModel(imagePlayer2, idSelected)
 
         const player2Name = document.getElementById('character-name-2')
         const selectedName = character.getAttribute('data-name')
