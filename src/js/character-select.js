@@ -235,3 +235,34 @@ backButton.addEventListener('click', ()=>{
         window.location.href = "../index.html"
     }, 1000)
 })
+
+// Do not wait for window load: a slow background video can delay it and
+// leave the black loading overlay blocking character select. Run the
+// original load handler on DOMContentLoaded instead, with a hard timeout
+// fallback that hides the overlay and makes it click-through.
+;(function () {
+    const originalOnload = window.onload
+    window.onload = null
+    let started = false
+    function start() {
+        if (started) return
+        started = true
+        if (typeof originalOnload === 'function') originalOnload()
+    }
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', start)
+    } else {
+        start()
+    }
+    setTimeout(() => {
+        start()
+        const el = document.getElementById('loading-screen') || document.querySelector('.loading-screen')
+        if (el) {
+            el.classList.add('hidden')
+            el.classList.remove('visible')
+            el.style.pointerEvents = 'none'
+            el.style.visibility = 'hidden'
+            el.style.opacity = '0'
+        }
+    }, 2500)
+})()
