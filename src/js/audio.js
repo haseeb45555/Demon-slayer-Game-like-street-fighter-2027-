@@ -125,11 +125,11 @@ const AudioEngine = (function () {
     }
 
     function playClipEl(el) {
-        if (!el || el.readyState < 2) return false;
+        if (!el) return false; /* no readyState guard: play() buffers */
         try {
             el.currentTime = 0;
             const p = el.play();
-            if (p && p.catch) p.catch(function () {});
+            if (p && p.catch) p.catch(function () { armMusicGestureRetry(); });
             return true;
         } catch (e) { return false; }
     }
@@ -158,10 +158,10 @@ const AudioEngine = (function () {
         syncFileVolumes();
         if (!gurengeEl) return false;
         if (!gurengeEl.paused) return true;
-        if (gurengeEl.readyState < 2) return false;
+        /* no readyState guard: play() buffers and retry arms on gesture */
         try {
             const p = gurengeEl.play();
-            if (p && p.catch) p.catch(function () {});
+            if (p && p.catch) p.catch(function () { armMusicGestureRetry(); });
             return true;
         } catch (e) { return false; }
     }
@@ -179,10 +179,10 @@ const AudioEngine = (function () {
         syncFileVolumes();
         if (!fightBgmEl) return false;
         if (!fightBgmEl.paused) return true;
-        if (fightBgmEl.readyState < 2) return false;
+        /* no readyState guard: play() buffers and retry arms on gesture */
         try {
             const p = fightBgmEl.play();
-            if (p && p.catch) p.catch(function () {});
+            if (p && p.catch) p.catch(function () { armMusicGestureRetry(); });
             return true;
         } catch (e) { return false; }
     }
@@ -278,7 +278,7 @@ const AudioEngine = (function () {
     }
 
     return {
-        unlock: function () {
+        unlock: function () { /* called from a user gesture: play wanted music now, retry on first pointer/key */ if (menuMusicWanted) startGurenge(); else if (fightMusicWanted) startFightBgm(); armMusicGestureRetry();
             if (ensure() && ctx.state === 'suspended') ctx.resume()
             applyVolumes()
             ensureAudioElements()
