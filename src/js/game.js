@@ -51,10 +51,10 @@ function renderBgCache() {
 background.image.onload = renderBgCache
 if (background.image.complete && background.image.naturalWidth) renderBgCache()
 
-const characterP1 = localStorage.getItem(`character-P1`)
-const characterP2 = localStorage.getItem(`character-P2`)
-const nameP1 = localStorage.getItem(`name-P1`)
-const nameP2 = localStorage.getItem(`name-P2`)
+const characterP1 = (typeof characterDefaultSettings !== 'undefined' && characterDefaultSettings[localStorage.getItem('character-P1')]) ? localStorage.getItem('character-P1') : 'tanjiro' /* default if missing/invalid */
+const characterP2 = (typeof characterDefaultSettings !== 'undefined' && characterDefaultSettings[localStorage.getItem('character-P2')]) ? localStorage.getItem('character-P2') : 'zenitsu' /* default if missing/invalid */
+const nameP1 = (localStorage.getItem('character-P1') === characterP1 && localStorage.getItem('name-P1')) || characterP1.toUpperCase()
+const nameP2 = (localStorage.getItem('character-P2') === characterP2 && localStorage.getItem('name-P2')) || characterP2.toUpperCase()
 
 document.querySelector('.character1-icon').src = `../src/imagens/${characterP1}-icon.jpg?v=4.4`
 document.querySelector('.character1-name').innerHTML = nameP1
@@ -63,8 +63,8 @@ document.querySelector('.character2-name').innerHTML = nameP2
 document.getElementById('player2-tag').textContent = gameMode === 'cpu' ? 'CPU' : 'P2'
 
 // v3: build the 12-sprite set for any fighter id (same paths as v2)
-function buildSprites(id) {
-    const s = characterDefaultSettings[id]
+function buildSprites(id) { id = (typeof characterDefaultSettings !== 'undefined' && characterDefaultSettings[id]) ? id : 'tanjiro' /* guard invalid id */
+    const s = (typeof characterDefaultSettings !== 'undefined' && (characterDefaultSettings[id] || characterDefaultSettings.tanjiro)) || {} /* guard missing/invalid fighter */
     // v3.1 FIX: sprite files on disk are hyphenated (idle-inverted.png) but the
     // old code interpolated the camelCase sprite name straight into the file
     // name (idleInverted.png) — HTTP 404 for EVERY inverted sprite. A fighter
@@ -74,10 +74,10 @@ function buildSprites(id) {
     const toFile = (name) => name.replace(/([a-z])([A-Z])/g, '$1-$2').toLowerCase()
     const spr = (name, file) => ({
         imageSrc: `../src/imagens/game-assets/${id}/${id}-${file || toFile(name)}.png`,
-        framesMax: s[name].framesMax,
-        framesHold: s[name].framesHold,
-        scale: s[name].scale,
-        offset: s[name].offset
+        framesMax: (s[name] || s.idle || {}).framesMax || 1,
+        framesHold: (s[name] || s.idle || {}).framesHold || 5,
+        scale: (s[name] || s.idle || {}).scale || 1,
+        offset: (s[name] || s.idle || {}).offset || { x: 0, y: 0 }
     })
     return {
         idle: spr('idle'),
@@ -684,7 +684,7 @@ function animate() {
     const dt = lastFrameTime ? Math.min(now - lastFrameTime, 100) : 16.7
     lastFrameTime = now
     const frozen = now < hitStopUntil
-    context.fillStyle = `black`
+    const bgGrad = context.createLinearGradient(0, 0, 0, canvas.height); bgGrad.addColorStop(0, '#2b1b4d'); bgGrad.addColorStop(0.7, '#7a2e4d'); bgGrad.addColorStop(1, '#1a1026'); context.fillStyle = bgGrad /* fallback background: never a pure black screen */
     context.fillRect(0,0,canvas.width,canvas.height)
     context.save()
     if (shakeMag > 0.3 && dsSettings.effects) {
@@ -696,7 +696,7 @@ function animate() {
     // v3.1: draw the pre-rendered stage (see renderBgCache) instead of
     // re-scaling the JPEG every frame.
     if (bgCacheReady) context.drawImage(bgCache, 0, 0)
-    else background.update()
+    else { drawFallbackBackground(); background.update() }
     if (frozen || paused) {
         // frozen frame (hit-stop or pause menu open)
         player1.draw()
@@ -1495,3 +1495,20 @@ function toggleFullscreen() {
 }
 
 if (looksTouch) enableTouchMode()
+
+// Fallback stage background: drawn while/if the stage image is not ready
+// so gameplay never shows a pure black screen.
+function drawFallbackBackground() {
+    const grad = context.createLinearGradient(0, 0, 0, canvas.height)
+    grad.addColorStop(0, '#2b1b4d')
+    grad.addColorStop(0.7, '#7a2e4d')
+    grad.addColorStop(1, '#1a1026')
+    context.fillStyle = grad
+    context.fillRect(0, 0, canvas.width, canvas.height)
+    context.fillStyle = '#241432'
+    context.fillRect(0, canvas.height - 96, canvas.width, 96)
+    context.fillStyle = 'rgba(255, 210, 140, 0.85)'
+    context.beginPath()
+    context.arc(canvas.width * 0.8, canvas.height * 0.22, 42, 0, Math.PI * 2)
+    context.fill()
+}
