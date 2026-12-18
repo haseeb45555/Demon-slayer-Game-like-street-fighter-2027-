@@ -124,7 +124,7 @@ const AudioEngine = (function () {
         if (announcerEls) for (const k in announcerEls) { announcerEls[k].volume = s; announcerEls[k].muted = !!dsSettings.muted; }
     }
 
-    function playClipEl(el) {
+    let musicGestureRetryArmed = false; function armMusicGestureRetry() { if (musicGestureRetryArmed) return; musicGestureRetryArmed = true; const retry = function () { musicGestureRetryArmed = false; window.removeEventListener('pointerdown', retry); window.removeEventListener('keydown', retry); if (menuMusicWanted) startGurenge(); else if (fightMusicWanted) startFightBgm(); }; window.addEventListener('pointerdown', retry); window.addEventListener('keydown', retry); } function playClipEl(el) {
         if (!el) return false; /* no readyState guard: play() buffers */
         try {
             el.currentTime = 0;
@@ -285,7 +285,7 @@ const AudioEngine = (function () {
         },
         applyVolumes: applyVolumes,
         startMenuMusic: function () {
-            menuMusicWanted = true
+            menuMusicWanted = true; armMusicGestureRetry()
             fightMusicWanted = false
             stopFightBgm() // menu music wins: never overlap the fight track
             ensureAudioElements()
@@ -310,7 +310,7 @@ const AudioEngine = (function () {
         // is gone. If the file is still loading, start it when ready.
         startFightMusic: function () {
             menuMusicWanted = false
-            fightMusicWanted = true
+            fightMusicWanted = true; armMusicGestureRetry()
             stopMusic()
             if (startFightBgm()) return
             if (fightBgmEl) {
