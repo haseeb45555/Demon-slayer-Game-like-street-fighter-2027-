@@ -20,10 +20,10 @@ window.onload = function(){
     startMenuFx()
 }
 
-function goTo(page){
+function goTo(page){ try {
     AudioEngine.unlock()
     AudioEngine.click()
-    changePage('out')
+    changePage('out') } catch (e) { /* audio/transition must never block navigation */ }
     setTimeout(() => {
         window.location.href = page
     }, 900)
