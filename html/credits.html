@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Credits — Demon Slayer</title>
+    <link rel="shortcut icon" href="../src/imagens/demonslayer-logo.png?v=4.4" type="image/x-icon">
+    <link rel="stylesheet" href="../src/css/reset.css?v=4.4">
+    <link rel="stylesheet" href="../src/css/fonts.css?v=4.4">
+    <link rel="stylesheet" href="../src/css/pages.css?v=4.4">
+</head>
+<body>
+    <div class="page">
+        <div class="page-header">
+            <h1>CREDITS</h1>
+            <div class="page-sub">DEMON SLAYER &bull; FAN FIGHTING GAME &bull; v4.4</div>
+        </div>
+
+        <div class="panel">
+            <div class="credit-line">
+                <p><b>DEMON SLAYER</b> — Fan Fighting Game</p>
+                <p>Version 4.4 — smarter CPU (3 levels), full mobile controls, specials &amp; ultimates</p>
+                <br>
+                <p>Fighters</p>
+                <p><b>Kamado Tanjiro &bull; Agatsuma Zenitsu &bull; Kamado Nezuko<br>
+                Hashibira Inosuke &bull; Kyojuro Rengoku &bull; Giyu Tomioka<br>
+                Kocho Shinobu &bull; Tsuyuri Kanao</b></p>
+                <br>
+                <p>Design &amp; Build</p>
+                <p><b>Haseeb Ullah</b></p>
+                <p class="creator-links"><a class="pill" href="https://www.linkedin.com/in/haseeb-ullah-0a64b9351/" target="_blank" rel="noopener">LinkedIn — Haseeb Ullah</a> <a class="pill" href="https://github.com/haseeb45555" target="_blank" rel="noopener">GitHub — haseeb45555</a></p>
+                <br>
+                <p>Music &amp; sound effects are synthesized live in your browser (WebAudio).</p>
+                <p>Character art is original generated artwork in the style of the series.</p>
+            </div>
+        </div>
+
+        <div class="panel">
+            <div class="credit-line">
+                <p>Demon Slayer: Kimetsu no Yaiba &copy; Koyoharu Gotouge / Shueisha / Aniplex / ufotable.</p>
+                <p>This is a non-commercial fan-made tribute. Not affiliated with, endorsed by,<br>
+                or connected to the official Demon Slayer creators or rights holders.</p>
+            </div>
+        </div>
+
+        <div class="page-actions">
+            <button class="btn-gold" id="cred-back">BACK TO MENU</button>
+        </div>
+    </div>
+
+    <script src="../src/js/settings.js?v=4.4"></script>
+    <script src="../src/js/audio.js?v=4.4"></script>
+    <script>
+        document.getElementById('cred-back').addEventListener('click', () => {
+            AudioEngine.unlock(); AudioEngine.click();
+            window.location.href = '../index.html'
+        })
+        document.addEventListener('pointerdown', function once(){
+            AudioEngine.unlock()
+            AudioEngine.startMenuMusic()
+            document.removeEventListener('pointerdown', once)
+        })
+    </script>
+</body>
+</html>

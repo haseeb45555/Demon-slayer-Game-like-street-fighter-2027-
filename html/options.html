@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Options — Demon Slayer</title>
+    <link rel="shortcut icon" href="../src/imagens/demonslayer-logo.png?v=4.4" type="image/x-icon">
+    <link rel="stylesheet" href="../src/css/reset.css?v=4.4">
+    <link rel="stylesheet" href="../src/css/fonts.css?v=4.4">
+    <link rel="stylesheet" href="../src/css/pages.css?v=4.4">
+</head>
+<body>
+    <div class="page">
+        <div class="page-header">
+            <h1>OPTIONS</h1>
+            <div class="page-sub">TUNE YOUR FIGHT</div>
+        </div>
+
+        <div class="panel">
+            <h2>AUDIO</h2>
+            <div class="opt-row">
+                <div>
+                    <label>Music Volume</label>
+                    <div class="opt-desc">Menu and fight background music</div>
+                </div>
+                <input type="range" id="opt-music" min="0" max="100" step="5">
+            </div>
+            <div class="opt-row">
+                <div>
+                    <label>Sound Effects Volume</label>
+                    <div class="opt-desc">Hits, dashes, KO, UI clicks</div>
+                </div>
+                <input type="range" id="opt-sfx" min="0" max="100" step="5">
+            </div>
+            <div class="opt-row">
+                <div>
+                    <label>Mute All</label>
+                    <div class="opt-desc">Silence music and sound effects</div>
+                </div>
+                <label class="toggle"><input type="checkbox" id="opt-mute"><span class="track"></span></label>
+            </div>
+        </div>
+
+        <div class="panel">
+            <h2>VISUALS &amp; PERFORMANCE</h2>
+            <div class="opt-row">
+                <div>
+                    <label>Effects</label>
+                    <div class="opt-desc">Particles, glows, screen shake and hit flashes</div>
+                </div>
+                <label class="toggle"><input type="checkbox" id="opt-effects"><span class="track"></span></label>
+            </div>
+            <div class="opt-row">
+                <div>
+                    <label>Refresh Rate</label>
+                    <div class="opt-desc">Fight speed and animation timing</div>
+                </div>
+                <select id="opt-resolucao">
+                    <option value="1920x1080">120 Hz — 1920x1080</option>
+                    <option value="1280x720">60 Hz — 1280x720</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="page-actions">
+            <button class="btn-gold" id="opt-save">SAVE</button>
+            <button class="btn-dark" id="opt-back">BACK TO MENU</button>
+        </div>
+    </div>
+
+    <script src="../src/js/settings.js?v=4.4"></script>
+    <script src="../src/js/audio.js?v=4.4"></script>
+    <script>
+        const musicEl = document.getElementById('opt-music')
+        const sfxEl = document.getElementById('opt-sfx')
+        const muteEl = document.getElementById('opt-mute')
+        const fxEl = document.getElementById('opt-effects')
+        const resEl = document.getElementById('opt-resolucao')
+        musicEl.value = dsSettings.musicVolume
+        sfxEl.value = dsSettings.sfxVolume
+        muteEl.checked = dsSettings.muted
+        fxEl.checked = dsSettings.effects
+        resEl.value = dsSettings.resolucao
+        resEl.addEventListener('change', () => localStorage.setItem('resolucao-user', '1'))
+        document.getElementById('opt-save').addEventListener('click', () => {
+            dsSettings.musicVolume = parseInt(musicEl.value, 10)
+            dsSettings.sfxVolume = parseInt(sfxEl.value, 10)
+            dsSettings.muted = muteEl.checked
+            dsSettings.effects = fxEl.checked
+            dsSettings.resolucao = resEl.value
+            saveSettings(dsSettings)
+            AudioEngine.unlock()
+            AudioEngine.applyVolumes()
+            AudioEngine.click()
+            window.location.href = '../index.html'
+        })
+        document.getElementById('opt-back').addEventListener('click', () => {
+            window.location.href = '../index.html'
+        })
+        document.addEventListener('pointerdown', function once(){
+            AudioEngine.unlock()
+            AudioEngine.startMenuMusic()
+            document.removeEventListener('pointerdown', once)
+        })
+    </script>
+</body>
+</html>
