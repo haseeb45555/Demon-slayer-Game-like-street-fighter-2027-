@@ -1,8 +1,6 @@
-// Demon Slayer v3 — fast loading screen (replaces the old black "Now Loading"
-// screen + external tenor GIFs). Logo + gold progress bar + %, ~0.9s max.
-const loadingScreen = document.getElementById("loading-screen")
-const loadBarFill = document.getElementById("load-bar-fill")
-const loadPct = document.getElementById("load-pct")
+const loadingScreen = document.getElementById('loading-screen') || document.querySelector('.loading-screen')
+const loadBarFill = document.getElementById('load-bar-fill')
+const loadPct = document.getElementById('load-pct')
 let loadTimer = null
 
 function runLoadBar(durationMs, done) {
@@ -10,6 +8,9 @@ function runLoadBar(durationMs, done) {
     clearInterval(loadTimer)
     loadingScreen.classList.remove('hidden')
     loadingScreen.classList.add('visible')
+    loadingScreen.style.pointerEvents = ''
+    loadingScreen.style.visibility = ''
+    loadingScreen.style.opacity = ''
     const start = performance.now()
     loadTimer = setInterval(() => {
         const p = Math.min(100, Math.round((performance.now() - start) / durationMs * 100))
@@ -26,6 +27,7 @@ function hideLoading() {
     if (!loadingScreen) return
     loadingScreen.classList.add('hidden')
     loadingScreen.classList.remove('visible')
+    loadingScreen.style.pointerEvents = 'none'
 }
 
 function changePage(choice) {
@@ -42,3 +44,22 @@ function changePage(choice) {
         runLoadBar(800, () => {})
     }
 }
+
+// Hard fallback: never let the loading overlay block the page (e.g. a slow
+// background video delaying window load). Hide it after DOMContentLoaded
+// and again after a hard timeout, and make it click-through once hidden.
+function forceHideLoading() {
+    const el = document.getElementById('loading-screen') || document.querySelector('.loading-screen')
+    if (!el) return
+    el.classList.add('hidden')
+    el.classList.remove('visible')
+    el.style.pointerEvents = 'none'
+    el.style.visibility = 'hidden'
+    el.style.opacity = '0'
+}
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => setTimeout(forceHideLoading, 1200))
+} else {
+    setTimeout(forceHideLoading, 1200)
+}
+setTimeout(forceHideLoading, 2500)
